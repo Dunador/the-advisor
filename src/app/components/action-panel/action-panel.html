@@ -1,0 +1,89 @@
+<div class="action-panel">
+
+  <!-- Execution Summary Toggle -->
+  <div class="summary-bar" (click)="gs.toggleExecutionSummary()">
+    <span class="summary-bar-label">
+      @if (gs.executionSummary().length > 0) {
+        Execution Summary ({{ gs.executionSummary().length }} {{ gs.executionSummary().length === 1 ? 'day' : 'days' }})
+      } @else {
+        No summary yet
+      }
+    </span>
+    <span class="summary-toggle-icon">
+      {{ gs.executionSummaryVisible() ? '▲' : '▼' }}
+    </span>
+  </div>
+
+  <!-- Execution Summary Panel -->
+  @if (gs.executionSummaryVisible()) {
+    <div class="summary-panel">
+      @if (gs.executionSummary().length === 0) {
+        <div class="summary-empty">No orders have been carried out yet.</div>
+      }
+      @for (daySummary of gs.executionSummary(); track daySummary.day) {
+        <div class="day-summary-block">
+          <div class="day-summary-header">Day {{ daySummary.day }}</div>
+          @for (entry of daySummary.entries; track $index) {
+            <div class="summary-entry summary-entry--{{ entry.type }}">
+              {{ entry.text }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Queue full notice -->
+  @if (gs.actionQueue().length >= 5) {
+    <div class="action-taken-notice">
+      Orders are full. Carry them out or remove one to add more.
+    </div>
+  }
+
+  <!-- Action Categories -->
+  <div class="categories">
+    @for (cat of categories; track cat.id) {
+      <div class="category-block">
+
+        <!-- Category Header -->
+        <div class="category-header" (click)="toggleCategory(cat)">
+          <span class="category-name">{{ cat.label }}</span>
+          <span class="category-risk">{{ getCategoryRiskLabel(cat.id) }}</span>
+          <span class="category-chevron">{{ cat.collapsed ? '▶' : '▼' }}</span>
+        </div>
+
+        <!-- Actions List -->
+        @if (!cat.collapsed) {
+          <div class="actions-list">
+            @for (action of getActions(cat.id); track action.id) {
+              <div
+                class="action-item"
+                [class.action-item--disabled]="gs.actionQueue().length >= 5"
+                [class.action-item--unaffordable]="action.effect.leverageCost &&
+                  gs.leverage() < action.effect.leverageCost"
+                (click)="addToQueue(action.id)">
+                <div class="action-name">{{ action.name }}</div>
+                <div class="action-desc">{{ action.description }}</div>
+                @if (action.effect.leverageCost) {
+                  <div class="action-cost">
+                    <span class="action-cost-label">Cost</span>
+                    <span class="action-cost-value">{{ action.effect.leverageCost }} Leverage</span>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        }
+
+      </div>
+    }
+  </div>
+
+  <!-- Voluntary Prestige -->
+  @if (gs.prestigeAvailable()) {
+    <button class="prestige-trigger-btn" (click)="triggerPrestige()">
+      Engineer the Collapse
+    </button>
+  }
+
+</div>

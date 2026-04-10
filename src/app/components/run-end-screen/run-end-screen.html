@@ -1,0 +1,79 @@
+<div class="run-end-screen">
+  <div class="run-end-content">
+
+    @if (endState().type === 'forced') {
+      <h1 class="run-end-title run-end-title--forced">Discovered</h1>
+      <p class="run-end-narrative">{{ forcedNarrative() }}</p>
+    } @else {
+      <h1 class="run-end-title run-end-title--voluntary">The Kingdom Falls</h1>
+      <p class="run-end-narrative">
+        The pieces you set in motion have reached their conclusion.
+        The realm fractures as you intended. By the time they think to look for you,
+        you will already be someone else entirely.
+      </p>
+    }
+
+    <div class="run-end-stats">
+      <div class="stat-row">
+        <span class="stat-label">Days Served</span>
+        <span class="stat-value">{{ endState().daysCompleted }}</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Total Leverage Earned</span>
+        <span class="stat-value">{{ endState().totalLeverageEarned }}</span>
+      </div>
+      <div class="stat-row stat-row--highlight">
+        <span class="stat-label">Currency Available</span>
+        <span class="stat-value">{{ endState().currencyEarned }}</span>
+      </div>
+    </div>
+
+    @if (gs.executionSummary().length > 0) {
+      <div class="run-summary-section">
+        <button class="run-summary-toggle" (click)="toggleSummary()">
+          {{ summaryVisible ? 'Hide' : 'Review' }} Final Orders ({{ gs.executionSummary().length }} {{ gs.executionSummary().length === 1 ? 'day' : 'days' }})
+        </button>
+        @if (summaryVisible) {
+          <div class="run-summary-panel">
+            @for (daySummary of gs.executionSummary(); track daySummary.day) {
+              <div class="run-summary-day">
+                <div class="run-summary-day-header">Day {{ daySummary.day }}</div>
+                @for (entry of daySummary.entries; track $index) {
+                  <div class="summary-entry summary-entry--{{ entry.type }}">{{ entry.text }}</div>
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <div class="path-section">
+      <h2 class="path-title">Choose Your Legacy</h2>
+      <p class="path-subtitle">
+        Your gains from this lifetime flow in one direction. Choose where they go.
+      </p>
+
+      <div class="path-options">
+        @for (option of endState().pathOptions; track option.path) {
+          <div
+            class="path-option"
+            [class.path-option--selected]="selectedPath === option.path"
+            (click)="selectPath(option.path)">
+            <div class="path-option-label">{{ option.label }}</div>
+            <div class="path-option-desc">{{ option.description }}</div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <button
+      class="begin-again-btn"
+      [class.begin-again-btn--ready]="selectedPath !== null"
+      [disabled]="selectedPath === null"
+      (click)="confirm()">
+      Begin Again
+    </button>
+
+  </div>
+</div>

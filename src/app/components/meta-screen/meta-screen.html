@@ -1,0 +1,87 @@
+<div class="meta-screen">
+  <div class="meta-content">
+
+    <h1 class="meta-title">Between Courts</h1>
+    <p class="meta-subtitle">
+      The old court is ash. A new reign awaits. Spend what you have accumulated.
+    </p>
+
+    <!-- Currency Summary -->
+    <div class="currency-row">
+      @for (branch of branches; track branch.id) {
+        @if (getCurrencyAmount(branch.id) > 0 || true) {
+          <div class="currency-chip" [class]="'currency-chip--' + branch.id">
+            <span class="currency-chip-label">{{ branch.currencyLabel }}</span>
+            <span class="currency-chip-value">{{ getCurrencyAmount(branch.id) }}</span>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Upgrade Branches -->
+    @for (branch of branches; track branch.id) {
+      @if (getUpgradesForBranch(branch.id).length > 0) {
+        <div class="branch-section">
+          <h2 class="branch-title branch-title--{{ branch.id }}">{{ branch.label }}</h2>
+          <div class="upgrade-list">
+            @for (upgrade of getUpgradesForBranch(branch.id); track upgrade.id) {
+              <div
+                class="meta-upgrade-item"
+                [class.meta-upgrade-item--affordable]="canAfford(upgrade.id)"
+                [class.meta-upgrade-item--unaffordable]="!canAfford(upgrade.id)"
+                (click)="purchase(upgrade.id)">
+
+                <div class="meta-upgrade-header">
+                  <span class="meta-upgrade-name">{{ upgrade.name }}</span>
+                  @if (upgrade.maxLevels > 1) {
+                    <span class="meta-upgrade-level">
+                      {{ getCurrentLevel(upgrade.id) }} / {{ upgrade.maxLevels }}
+                    </span>
+                  }
+                </div>
+
+                <div class="meta-upgrade-desc">{{ upgrade.description }}</div>
+                <div class="meta-upgrade-flavor">{{ upgrade.flavorText }}</div>
+
+                <div class="meta-upgrade-costs">
+                  @for (cost of getCostDisplay(upgrade.id); track cost.label) {
+                    <span class="meta-cost-chip">{{ cost.amount }} {{ cost.label }}</span>
+                  }
+                </div>
+
+              </div>
+            }
+          </div>
+        </div>
+      }
+    }
+
+    @if (visibleUpgrades().length === 0) {
+      <div class="no-upgrades-notice">
+        No further investments are available at this time.
+      </div>
+    }
+
+    @if (purchasedUpgrades().length > 0) {
+      <div class="purchased-section">
+        <h2 class="purchased-title">Established Advantages</h2>
+        <div class="purchased-list">
+          @for (entry of purchasedUpgrades(); track entry.def.id) {
+            <div class="purchased-item">
+              <span class="purchased-name">{{ entry.def.name }}</span>
+              @if (entry.def.maxLevels > 1) {
+                <span class="purchased-level">Lv {{ entry.level }} / {{ entry.def.maxLevels }}</span>
+              }
+              <span class="purchased-effect">{{ entry.def.description }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    }
+
+    <button class="begin-run-btn" (click)="startNewRun()">
+      Take the Post
+    </button>
+
+  </div>
+</div>

@@ -1,0 +1,150 @@
+{
+  "_comment": "P0 Base Actions — available from the start of each run.",
+  "_schema": {
+    "id": "unique string identifier",
+    "name": "display name",
+    "category": "counsel | maneuver | scheme",
+    "description": "player-facing description",
+    "flavorText": "italic flavor text shown below description",
+    "unlocked": "boolean — false means requires upgrade to unlock",
+    "effect": {
+      "leverageGain": "number — base leverage gained",
+      "immediateRisk": "number — suspicion added immediately",
+      "delayedRisk": "number — suspicion added next day",
+      "favorGain": "number — favor buffer added",
+      "rulerUnderstandingGain": "number — ruler understanding added",
+      "suspicionReduction": "number — suspicion removed",
+      "leverageCost": "number — leverage spent on use",
+      "nobleTrustReduction": "number — reduces noble trust (future system)"
+    },
+    "availability": {
+      "maxRulerUnderstanding": "hide when understanding exceeds this value",
+      "minRulerUnderstanding": "require minimum understanding",
+      "requiresUpgrade": ["array of upgrade ids required"],
+      "requiresAction": ["array of action ids that must be unlocked"],
+      "minSuspicion": "only available at or above this suspicion",
+      "maxSuspicion": "only available at or below this suspicion",
+      "minDay": "only available from this day onward",
+      "maxDay": "only available until this day",
+      "minLeverage": "require minimum leverage",
+      "maxLeverage": "only available below this leverage",
+      "minFavor": "require minimum favor",
+      "rulerTrait": "only available for this ruler trait"
+    }
+  },
+  "actions": [
+    {
+      "id": "offer_guidance",
+      "name": "Offer Guidance",
+      "category": "counsel",
+      "description": "Provide sound counsel to the ruler on a minor matter.",
+      "flavorText": "A word well placed is worth a thousand swords.",
+      "unlocked": true,
+      "effect": {
+        "leverageGain": 3,
+        "immediateRisk": 0
+      },
+      "availability": {}
+    },
+    {
+      "id": "study_ruler",
+      "name": "Study the Ruler",
+      "category": "counsel",
+      "description": "Observe the ruler's habits and temperament carefully.",
+      "flavorText": "Know your master better than he knows himself.",
+      "unlocked": true,
+      "effect": {
+        "leverageGain": 1,
+        "immediateRisk": 0,
+        "rulerUnderstandingGain": 10
+      },
+      "availability": {
+        "maxRulerUnderstanding": 99
+      }
+    },
+    {
+      "id": "place_rumor",
+      "name": "Place a Rumor",
+      "category": "maneuver",
+      "description": "Seed a carefully crafted rumor through the court. Risk is deferred — it will surface tomorrow.",
+      "flavorText": "Whispers travel faster than truth, and cut deeper.",
+      "unlocked": true,
+      "effect": {
+        "leverageGain": 8,
+        "immediateRisk": 0,
+        "delayedRisk": 6
+      },
+      "availability": {}
+    },
+    {
+      "id": "curry_favor",
+      "name": "Curry Favor",
+      "category": "maneuver",
+      "description": "Invest time building goodwill with key courtiers. Smaller gain but creates a buffer against future suspicion.",
+      "flavorText": "Friends in the right places are worth more than gold.",
+      "unlocked": true,
+      "effect": {
+        "leverageGain": 5,
+        "immediateRisk": 3,
+        "favorGain": 4
+      },
+      "availability": {}
+    },
+    {
+      "id": "shift_the_blame",
+      "name": "Shift the Blame",
+      "category": "maneuver",
+      "description": "Carefully redirect suspicion toward a convenient scapegoat. Costs leverage, buys runway.",
+      "flavorText": "Every court needs a villain. Best if it isn't you.",
+      "unlocked": false,
+      "effect": {
+        "suspicionReductionPercent": 0.10,
+        "leverageCost": 35
+      },
+      "availability": {}
+    },
+    {
+      "id": "redirect_funds",
+      "name": "Redirect Treasury Funds",
+      "category": "scheme",
+      "description": "Quietly divert a portion of treasury funds through intermediaries. High reward, immediate heat.",
+      "flavorText": "The kingdom's gold flows like water — best to redirect a stream.",
+      "unlocked": true,
+      "effect": {
+        "leverageGain": 18,
+        "immediateRisk": 12
+      },
+      "availability": {}
+    },
+    {
+      "id": "forge_letter",
+      "name": "Forge a Letter",
+      "category": "scheme",
+      "description": "Craft a damning letter implicating a noble in treachery. Lower immediate gain but erodes the ruler's trust in a rival.",
+      "flavorText": "A single document can undo a lifetime of loyalty.",
+      "unlocked": true,
+      "effect": {
+        "leverageGain": 10,
+        "immediateRisk": 8,
+        "nobleTrustReduction": 15
+      },
+      "availability": {}
+    },
+    {
+      "id": "broker_information",
+      "name": "Broker Information",
+      "category": "scheme",
+      "description": "Trade what you know about the ruler's private temperament to interested parties at court. High yield — but the ruler does not appreciate being studied.",
+      "flavorText": "Secrets are only worth selling once. Choose your buyer carefully.",
+      "unlocked": false,
+      "effect": {
+        "leverageGain": 22,
+        "immediateRisk": 10
+      },
+      "availability": {
+        "requiresUpgrade": ["information_broker"],
+        "minRulerUnderstanding": 50
+      }
+    }
+  ]
+}

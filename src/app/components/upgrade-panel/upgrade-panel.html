@@ -1,0 +1,70 @@
+<div class="upgrade-panel">
+  <h2 class="col-title">Upgrades</h2>
+
+  <div class="upgrade-cost">
+    <span class="cost-label">Next upgrade costs</span>
+    <span class="cost-value" [class.cost-value--unaffordable]="!canAffordCurrent">
+      {{ gs.currentUpgradeCost() }} Leverage
+    </span>
+  </div>
+
+  @if (engine.visibleUpgrades().length === 0) {
+    <div class="no-upgrades">
+      No upgrades available yet.
+    </div>
+  }
+
+  @for (branch of branches; track branch) {
+    <div class="branch-block">
+      <div class="branch-header">{{ getBranchLabel(branch) }}</div>
+      @for (upgrade of getUpgradesByBranch(branch); track upgrade.id) {
+        <div
+          class="upgrade-item"
+          [class.upgrade-item--unaffordable]="!canAffordCurrent"
+          (click)="onUpgradeClick(upgrade)">
+          <div class="upgrade-name">{{ upgrade.name }}</div>
+          <div class="upgrade-desc">{{ upgrade.description }}</div>
+          <div class="upgrade-flavor">{{ upgrade.flavorText }}</div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Lock confirmation modal -->
+  @if (pendingUpgrade) {
+    <div class="confirm-overlay">
+      <div class="confirm-modal">
+        <p class="confirm-text">
+          Purchasing <strong>{{ pendingUpgrade.name }}</strong> will make the following unavailable:
+        </p>
+        <ul class="lock-list">
+          @for (locked of wouldLock; track locked.id) {
+            <li class="lock-item">{{ locked.name }}</li>
+          }
+        </ul>
+        <p class="confirm-subtext">This cannot be undone. Do you wish to proceed?</p>
+        <div class="confirm-buttons">
+          <button class="confirm-btn confirm-btn--cancel" (click)="cancelPurchase()">
+            Reconsider
+          </button>
+          <button class="confirm-btn confirm-btn--confirm" (click)="confirmPurchase(pendingUpgrade)">
+            Purchase Anyway
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (us.purchasedUpgrades().length > 0) {
+    <div class="purchased-section">
+      <h3 class="purchased-title">Established</h3>
+      @for (upgrade of us.purchasedUpgrades(); track upgrade.id) {
+        <div class="purchased-item">
+          <span class="purchased-name">{{ upgrade.name }}</span>
+          <span class="purchased-effect">{{ upgrade.shortEffect }}</span>
+        </div>
+      }
+    </div>
+  }
+
+</div>

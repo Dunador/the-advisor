@@ -1,0 +1,46 @@
+<div class="queue-panel">
+  <h2 class="queue-title">Orders</h2>
+
+  <div class="queue-slots">
+    @for (slot of slots; track $index) {
+      <div class="queue-slot" [class.queue-slot--filled]="slot !== null">
+        @if (slot !== null) {
+          <span class="slot-number">{{ $index + 1 }}</span>
+          <span class="slot-name">{{ getActionName(slot) }}</span>
+          <div class="slot-controls">
+            <button
+              class="slot-btn"
+              (click)="moveUp($index)"
+              [disabled]="$index === 0"
+              title="Move up">↑</button>
+            <button
+              class="slot-btn"
+              (click)="moveDown($index)"
+              [disabled]="$index >= gs.actionQueue().length - 1"
+              title="Move down">↓</button>
+            <button
+              class="slot-btn slot-btn--remove"
+              (click)="remove($index)"
+              title="Remove">×</button>
+          </div>
+        } @else {
+          <span class="slot-empty">— Empty —</span>
+        }
+      </div>
+    }
+  </div>
+
+  @if (gs.pendingQueue().length > 0) {
+    <div class="pending-notice">
+      <span>{{ gs.pendingQueue().length }} order(s) interrupted</span>
+      <button class="pending-resume-btn" (click)="continueQueue()">Resume</button>
+    </div>
+  }
+
+  <button
+    class="execute-btn"
+    [disabled]="gs.actionQueue().length === 0"
+    (click)="execute()">
+    Carry out Orders
+  </button>
+</div>

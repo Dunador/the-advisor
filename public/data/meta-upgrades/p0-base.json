@@ -1,0 +1,185 @@
+{
+  "_comment": "P0 Meta Upgrades — purchased between runs using prestige currencies. Effects are per level and aggregate additively.",
+  "upgrades": [
+    {
+      "id": "court_familiarity",
+      "name": "Court Familiarity",
+      "branch": "political",
+      "description": "Each posting leaves you better prepared for the next. You arrive with goodwill already established.",
+      "flavorText": "A known face opens doors that gold cannot.",
+      "requires": [],
+      "cost": { "political": 3, "economic": 0, "popular": 0, "forbidden": 0 },
+      "maxLevels": 3,
+      "effects": { "startingFavor": 3 }
+    },
+    {
+      "id": "established_reputation",
+      "name": "Established Reputation",
+      "branch": "political",
+      "description": "Your name carries weight in certain circles. The court's scrutiny falls on you less readily.",
+      "flavorText": "Suspicion is a tax. The well-connected pay less.",
+      "requires": ["court_familiarity"],
+      "cost": { "political": 8, "economic": 0, "popular": 0, "forbidden": 0 },
+      "maxLevels": 3,
+      "effects": { "passiveSuspicionReduction": 0.05 }
+    },
+    {
+      "id": "shadow_mandate",
+      "name": "Shadow Mandate",
+      "branch": "political",
+      "description": "You have operated in courts long enough that certain arrangements follow you. The machinery of influence bends in your direction.",
+      "flavorText": "Power remembered is power retained.",
+      "requires": ["established_reputation"],
+      "cost": { "political": 20, "economic": 0, "popular": 0, "forbidden": 0 },
+      "maxLevels": 1,
+      "effects": { "startingFavor": 6, "passiveSuspicionReduction": 0.05 }
+    },
+    {
+      "id": "advance_funds",
+      "name": "Advance Funds",
+      "branch": "economic",
+      "description": "Investments made before your arrival ensure you are never without resources on the first day.",
+      "flavorText": "Gold placed in the right hands before you arrive.",
+      "requires": [],
+      "cost": { "political": 0, "economic": 3, "popular": 0, "forbidden": 0 },
+      "maxLevels": 3,
+      "effects": { "startingLeverage": 8 }
+    },
+    {
+      "id": "bulk_bribery",
+      "name": "Bulk Bribery",
+      "branch": "economic",
+      "description": "When you deal in volume, the cost per transaction falls. Your network of underlings and courtiers comes cheaper each time.",
+      "flavorText": "Everyone has a price. Knowing it in advance is half the work.",
+      "requires": ["advance_funds"],
+      "cost": { "political": 0, "economic": 8, "popular": 0, "forbidden": 0 },
+      "maxLevels": 3,
+      "effects": { "upgradeCostReduction": 0.06 }
+    },
+    {
+      "id": "extended_operations",
+      "name": "Extended Operations",
+      "branch": "economic",
+      "description": "A larger staff enables a more ambitious schedule. Your capacity for ordered action grows.",
+      "flavorText": "The advisor who plans furthest shapes the most.",
+      "requires": ["bulk_bribery"],
+      "cost": { "political": 0, "economic": 18, "popular": 0, "forbidden": 0 },
+      "maxLevels": 2,
+      "effects": { "queueSizeBonus": 1 }
+    },
+    {
+      "id": "whisper_network",
+      "name": "Whisper Network",
+      "branch": "popular",
+      "description": "Street contacts brief you before you take the post. You arrive knowing things about your new ruler that others spend weeks learning.",
+      "flavorText": "The city always knows. You just need to listen.",
+      "requires": [],
+      "cost": { "political": 0, "economic": 0, "popular": 3, "forbidden": 0 },
+      "maxLevels": 3,
+      "effects": { "startingRulerUnderstanding": 8 }
+    },
+    {
+      "id": "common_sympathy",
+      "name": "Common Sympathy",
+      "branch": "popular",
+      "description": "The people know you mean them no harm. Their quiet goodwill dampens the court's suspicion of your activities.",
+      "flavorText": "An advisor beloved by the common folk is harder to accuse.",
+      "requires": ["whisper_network"],
+      "cost": { "political": 0, "economic": 0, "popular": 8, "forbidden": 0 },
+      "maxLevels": 2,
+      "effects": { "passiveSuspicionReduction": 0.04 }
+    },
+    {
+      "id": "peoples_shield",
+      "name": "People's Shield",
+      "branch": "popular",
+      "description": "A lifetime of cultivating the commons pays dividends. Courtiers hesitate to move against you openly.",
+      "flavorText": "They cannot strike you where the crowd is watching.",
+      "requires": ["common_sympathy"],
+      "cost": { "political": 0, "economic": 0, "popular": 20, "forbidden": 0 },
+      "maxLevels": 1,
+      "effects": { "startingFavor": 5, "startingRulerReveals": 1 }
+    },
+    {
+      "id": "forbidden_texts",
+      "name": "Forbidden Texts",
+      "branch": "forbidden",
+      "description": "Certain documents, certain methods — not taught in any court. Those who study them extract more from every interaction.",
+      "flavorText": "The most useful knowledge is always the least sanctioned.",
+      "requires": [],
+      "cost": { "political": 0, "economic": 0, "popular": 0, "forbidden": 4 },
+      "maxLevels": 3,
+      "effects": { "globalLeverageBonus": 0.06 }
+    },
+    {
+      "id": "blood_compact",
+      "name": "Blood Compact",
+      "branch": "forbidden",
+      "description": "Old oaths, older than any court. You arrive with one secret already surfaced — a thing about your ruler no one else in the court knows yet.",
+      "flavorText": "Some knowledge is purchased. Some is owed.",
+      "requires": ["forbidden_texts"],
+      "cost": { "political": 8, "economic": 0, "popular": 0, "forbidden": 8 },
+      "maxLevels": 1,
+      "effects": { "startingRulerReveals": 1 }
+    },
+    {
+      "id": "void_pact",
+      "name": "Void Pact",
+      "branch": "forbidden",
+      "description": "A bargain made in the space between courts. Every coin of leverage you accumulate carries more weight than it should.",
+      "flavorText": "You stopped asking where the returns came from.",
+      "requires": ["forbidden_texts"],
+      "cost": { "political": 0, "economic": 8, "popular": 0, "forbidden": 8 },
+      "maxLevels": 1,
+      "effects": { "globalLeverageBonus": 0.12 }
+    },
+
+    {
+      "id": "iron_protocol",
+      "name": "Iron Protocol",
+      "branch": "political",
+      "description": "You have refined your method of taking a new post. The transition is faster, cleaner, less visible to those who would work against you from day one.",
+      "flavorText": "Arrive before they expect you. Leave before they notice.",
+      "requires": ["shadow_mandate"],
+      "cost": { "political": 15, "economic": 0, "popular": 0, "forbidden": 0 },
+      "maxLevels": 1,
+      "effects": { "startingFavor": 4, "startingRulerUnderstanding": 15 }
+    },
+
+    {
+      "id": "war_chest",
+      "name": "War Chest",
+      "branch": "economic",
+      "description": "A reserve fund, liquid and untraceable. Whatever court you enter next, resources are waiting.",
+      "flavorText": "A prepared advisor is never caught without options.",
+      "requires": ["advance_funds"],
+      "cost": { "political": 0, "economic": 5, "popular": 0, "forbidden": 0 },
+      "maxLevels": 3,
+      "effects": { "startingLeverage": 5 }
+    },
+
+    {
+      "id": "street_legend",
+      "name": "Street Legend",
+      "branch": "popular",
+      "description": "Stories of your deeds — true or embellished — precede you into the next court. The commons already trust you before you say a word.",
+      "flavorText": "You did not build your reputation. They built it for you.",
+      "requires": ["peoples_shield"],
+      "cost": { "political": 0, "economic": 0, "popular": 15, "forbidden": 0 },
+      "maxLevels": 1,
+      "effects": { "startingFavor": 4, "passiveSuspicionReduction": 0.06 }
+    },
+
+    {
+      "id": "ancient_debt",
+      "name": "Ancient Debt",
+      "branch": "forbidden",
+      "description": "A favour called in from a source that should no longer exist. Someone in every court owes you something you haven't asked for yet.",
+      "flavorText": "The oldest debts are the ones no one dares to question.",
+      "requires": ["blood_compact"],
+      "cost": { "political": 10, "economic": 0, "popular": 10, "forbidden": 10 },
+      "maxLevels": 1,
+      "effects": { "startingRulerReveals": 2, "startingFavor": 5 }
+    }
+  ]
+}

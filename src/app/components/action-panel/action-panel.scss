@@ -1,0 +1,375 @@
+.action-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+// Summary Bar
+.summary-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #1e1a10;
+  border: 1px solid #6b4e1a;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #2a2415;
+  }
+}
+
+.summary-bar-label {
+  color: #8a7a5a;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.summary-toggle-icon {
+  color: #6b4e1a;
+  font-size: 0.75rem;
+}
+
+// Summary Panel
+.summary-panel {
+  padding: 12px;
+  background-color: #1e1a10;
+  border: 1px solid #3a2e1a;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-entry {
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border-radius: 3px;
+  line-height: 1.5;
+
+  &--action {
+    color: #c9a84c;
+    border-left: 2px solid #6b4e1a;
+    padding-left: 10px;
+  }
+
+  &--warning {
+    color: #c47a4a;
+    border-left: 2px solid #8b3a1a;
+    padding-left: 10px;
+  }
+
+  &--event {
+    color: #7ab8c9;
+    border-left: 2px solid #2a6878;
+    padding-left: 10px;
+  }
+
+  &--passive {
+    color: #6a6050;
+    font-style: italic;
+  }
+
+  &--positive {
+    color: #7ac47a;
+    border-left: 2px solid #2a6a2a;
+    padding-left: 10px;
+  }
+}
+
+.summary-empty {
+  color: #4a4030;
+  font-style: italic;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+// Action taken notice
+.action-taken-notice {
+  text-align: center;
+  color: #6a6050;
+  font-style: italic;
+  font-size: 0.8rem;
+  padding: 6px;
+}
+
+// Selected preview
+.selected-preview {
+  padding: 8px 12px;
+  background-color: #1e1a10;
+  border: 1px solid #4a6e2a;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.selected-label {
+  color: #6a8a4a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.75rem;
+  margin-right: 8px;
+}
+
+.selected-name {
+  color: #a8c87a;
+  font-family: Georgia, serif;
+}
+
+// Day summary grouping
+.day-summary-block {
+  & + & {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #2a2010;
+  }
+}
+
+.day-summary-header {
+  color: #6a5a3a;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+// Categories
+.categories {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.category-block {
+  border: 1px solid #3a2e1a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background-color: #241e12;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  gap: 8px;
+
+  &:hover {
+    background-color: #2e2818;
+  }
+}
+
+.category-name {
+  color: #c9a84c;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.category-risk {
+  color: #6a5a3a;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.category-chevron {
+  color: #6b4e1a;
+  font-size: 0.7rem;
+}
+
+// Actions List
+.actions-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.action-item {
+  padding: 12px;
+  border-top: 1px solid #2a2010;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover:not(.action-item--disabled) {
+    background-color: #2a2415;
+  }
+
+  &--selected {
+    background-color: #2a2e1a !important;
+    border-left: 3px solid #6b8a2a;
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--unaffordable {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    .action-cost-value {
+      color: #8b3a1a;
+    }
+  }
+}
+
+.action-name {
+  color: #d4bc7a;
+  font-family: Georgia, serif;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.action-desc {
+  color: #6a5a3a;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+// Prestige Trigger Button
+.prestige-trigger-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #2a1410;
+  border: 1px solid #7a3a1a;
+  border-radius: 4px;
+  color: #c47a4a;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+  margin-top: 4px;
+
+  &:hover {
+    background-color: #3a1e14;
+    border-color: #9a4a2a;
+  }
+
+  &:active {
+    background-color: #1e0e0a;
+  }
+}
+
+// End Day Button
+.end-day-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #3a2e1a;
+  border: 1px solid #6b4e1a;
+  border-radius: 4px;
+  color: #c9a84c;
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 4px;
+
+  &:hover {
+    background-color: #4a3e2a;
+  }
+
+  &:active {
+    background-color: #2a1e0a;
+  }
+}
+
+// Confirm Modal
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.confirm-modal {
+  background-color: #2a2118;
+  border: 1px solid #6b4e1a;
+  border-radius: 4px;
+  padding: 24px;
+  max-width: 320px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirm-text {
+  font-family: Georgia, serif;
+  color: #c9a84c;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.confirm-subtext {
+  color: #8a7a5a;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.confirm-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 4px;
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid;
+  transition: background-color 0.2s;
+
+  &--cancel {
+    background-color: #1e1a10;
+    border-color: #3a2e1a;
+    color: #8a7a5a;
+
+    &:hover {
+      background-color: #2a2415;
+    }
+  }
+
+  &--confirm {
+    background-color: #3a1a10;
+    border-color: #8b3a1a;
+    color: #c47a4a;
+
+    &:hover {
+      background-color: #4a2a18;
+    }
+  }
+}
+
+.action-cost {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #2a2010;
+}
+
+.action-cost-label {
+  color: #6a5a3a;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.action-cost-value {
+  color: #c47a4a;
+  font-size: 0.78rem;
+  font-family: Georgia, serif;
+}
