@@ -1,0 +1,317 @@
+{
+  "_comment": "P0 Base Upgrades — available from the start, reset each run.",
+  "upgrades": [
+
+    {
+      "id": "street_informant",
+      "name": "Street Informant",
+      "branch": "underlings",
+      "description": "A street-level contact who keeps ears open across the city.",
+      "flavorText": "Every court has its shadows. Best to have one on your side.",
+      "shortEffect": "+2 leverage per day",
+      "baseCost": 25,
+      "requires": [],
+      "locks": [],
+      "replaces": null,
+      "unlocks": ["court_gossip", "loyal_servant"],
+      "effects": {
+        "passiveLeveragePerDay": 2
+      }
+    },
+
+    {
+      "id": "court_gossip",
+      "name": "Court Gossip",
+      "branch": "underlings",
+      "description": "Replaces Street Informant. Your informant has found their way into the court. Their reach grows, but so does their loose tongue.",
+      "flavorText": "Whispers are currency. She deals in both.",
+      "shortEffect": "+4 leverage/day, 50% chance +1 suspicion",
+      "baseCost": 25,
+      "requires": ["street_informant"],
+      "locks": ["loyal_servant"],
+      "replaces": "street_informant",
+      "unlocks": ["palace_insider"],
+      "effects": {
+        "passiveLeveragePerDay": 4,
+        "dailySuspicionChance": {
+          "chance": 0.5,
+          "amount": 1
+        }
+      }
+    },
+
+    {
+      "id": "palace_insider",
+      "name": "Palace Insider",
+      "branch": "underlings",
+      "description": "Replaces Court Gossip. Your contact now moves within the palace itself. The leverage flows freely, but they are always one slip from exposure.",
+      "flavorText": "The closer to the flame, the brighter the light — and the faster the burn.",
+      "shortEffect": "+6 leverage/day, 70% chance +1 suspicion",
+      "baseCost": 25,
+      "requires": ["court_gossip"],
+      "locks": [],
+      "replaces": "court_gossip",
+      "unlocks": [],
+      "effects": {
+        "passiveLeveragePerDay": 6,
+        "dailySuspicionChance": {
+          "chance": 0.7,
+          "amount": 1
+        }
+      }
+    },
+
+    {
+      "id": "loyal_servant",
+      "name": "Loyal Servant",
+      "branch": "underlings",
+      "description": "Replaces Street Informant. A trusted aide whose discretion is as valuable as their loyalty.",
+      "flavorText": "Some debts are paid in silence.",
+      "shortEffect": "+2 leverage/day, -25% passive suspicion",
+      "baseCost": 25,
+      "requires": ["street_informant"],
+      "locks": ["court_gossip"],
+      "replaces": "street_informant",
+      "unlocks": ["trusted_confidant"],
+      "effects": {
+        "passiveLeveragePerDay": 2,
+        "passiveSuspicionMultiplier": 0.75
+      }
+    },
+
+    {
+      "id": "trusted_confidant",
+      "name": "Trusted Confidant",
+      "branch": "underlings",
+      "description": "Replaces Loyal Servant. Years of trust have deepened the bond. They absorb whispers that would otherwise reach the wrong ears.",
+      "flavorText": "True loyalty is not bought. It is earned, one careful year at a time.",
+      "shortEffect": "+3 leverage/day, -35% passive suspicion",
+      "baseCost": 25,
+      "requires": ["loyal_servant"],
+      "locks": [],
+      "replaces": "loyal_servant",
+      "unlocks": [],
+      "effects": {
+        "passiveLeveragePerDay": 3,
+        "passiveSuspicionMultiplier": 0.65
+      }
+    },
+
+    {
+      "id": "silver_tongue",
+      "name": "Silver Tongue",
+      "branch": "advisor",
+      "description": "Your counsel becomes more persuasive. The right words at the right moment.",
+      "flavorText": "A tongue well-trained is sharper than any blade.",
+      "shortEffect": "Counsel actions +30% leverage",
+      "baseCost": 25,
+      "requires": [],
+      "locks": [],
+      "replaces": null,
+      "unlocks": ["courtly_manner", "deflection_arts", "honeyed_words"],
+      "effects": {
+        "categoryLeverageBonus": {
+          "counsel": 0.30
+        }
+      }
+    },
+
+    {
+      "id": "honeyed_words",
+      "name": "Honeyed Words",
+      "branch": "advisor",
+      "description": "Your counsel does more than inform — it flatters. Rulers who feel understood lower their guard.",
+      "flavorText": "Flattery is just truth, told with better timing.",
+      "shortEffect": "Counsel +15% leverage, Maneuver +15% leverage",
+      "baseCost": 25,
+      "requires": ["silver_tongue"],
+      "locks": [],
+      "replaces": null,
+      "unlocks": [],
+      "effects": {
+        "categoryLeverageBonus": {
+          "counsel": 0.15,
+          "maneuver": 0.15
+        }
+      }
+    },
+
+    {
+      "id": "shadowed_steps",
+      "name": "Shadowed Steps",
+      "branch": "advisor",
+      "description": "You have learned to move through the court unseen. Risk finds you less easily.",
+      "flavorText": "The best move is the one no one sees.",
+      "shortEffect": "-20% all risk, Scheme +10% leverage",
+      "baseCost": 25,
+      "requires": [],
+      "locks": [],
+      "replaces": null,
+      "unlocks": ["ghost_in_the_hall"],
+      "effects": {
+        "globalRiskReduction": 0.20,
+        "categoryLeverageBonus": {
+          "scheme": 0.10
+        }
+      }
+    },
+
+    {
+      "id": "ghost_in_the_hall",
+      "name": "Ghost in the Hall",
+      "branch": "advisor",
+      "description": "You have become nearly invisible to the court's scrutiny. Rumours that land at your door find no purchase.",
+      "flavorText": "The most dangerous advisor is the one no one remembers seeing.",
+      "shortEffect": "-35% all risk, delayed risk -30%",
+      "baseCost": 25,
+      "requires": ["shadowed_steps"],
+      "locks": [],
+      "replaces": null,
+      "unlocks": [],
+      "effects": {
+        "globalRiskReduction": 0.35,
+        "delayedRiskReduction": 0.30
+      }
+    },
+
+    {
+      "id": "courtly_manner",
+      "name": "Courtly Manner",
+      "branch": "advisor",
+      "description": "Your presence in court has become effortlessly natural. Suspicion finds less purchase.",
+      "flavorText": "To belong everywhere is to be suspected nowhere.",
+      "shortEffect": "-25% passive suspicion",
+      "baseCost": 25,
+      "requires": ["silver_tongue"],
+      "locks": ["deflection_arts"],
+      "replaces": null,
+      "unlocks": [],
+      "effects": {
+        "passiveSuspicionMultiplier": 0.75
+      }
+    },
+
+    {
+      "id": "deflection_arts",
+      "name": "Deflection Arts",
+      "branch": "advisor",
+      "description": "You have mastered the art of redirecting suspicion toward others. Unlocks: Shift the Blame.",
+      "flavorText": "Let another shadow fall where yours once stood.",
+      "shortEffect": "Unlocks: Shift the Blame",
+      "baseCost": 25,
+      "requires": ["silver_tongue"],
+      "locks": ["courtly_manner"],
+      "replaces": null,
+      "unlocks": ["scapegoat_network"],
+      "effects": {
+        "unlocksAction": "shift_the_blame"
+      }
+    },
+
+    {
+      "id": "scapegoat_network",
+      "name": "Scapegoat Network",
+      "branch": "advisor",
+      "description": "You maintain a quiet roster of convenient fall-men. When you redirect blame, it lands harder and sticks longer.",
+      "flavorText": "An advisor prepared for failure is never truly caught by it.",
+      "shortEffect": "Shift the Blame +5% effectiveness",
+      "baseCost": 25,
+      "requires": ["deflection_arts"],
+      "locks": [],
+      "replaces": null,
+      "unlocks": [],
+      "effects": {
+        "shiftBlamePercentBonus": 0.05
+      }
+    },
+
+    {
+      "id": "keen_observation",
+      "name": "Keen Observation",
+      "branch": "information",
+      "description": "You have sharpened your ability to read people. Study the Ruler yields more insight.",
+      "flavorText": "The truth is written in the spaces between words.",
+      "shortEffect": "Study the Ruler +50% understanding",
+      "baseCost": 25,
+      "requires": [],
+      "locks": [],
+      "replaces": null,
+      "unlocks": ["psychological_study", "read_the_room"],
+      "effects": {
+        "rulerUnderstandingBonus": 0.50
+      }
+    },
+
+    {
+      "id": "psychological_study",
+      "name": "Psychological Study",
+      "branch": "information",
+      "description": "Deep study of behavioral patterns. You learn something new about your ruler each day.",
+      "flavorText": "Patience reveals what interrogation never could.",
+      "shortEffect": "+2 ruler understanding per day",
+      "baseCost": 25,
+      "requires": ["keen_observation"],
+      "locks": ["read_the_room"],
+      "replaces": null,
+      "unlocks": ["information_broker"],
+      "effects": {
+        "passiveRulerUnderstandingPerDay": 2
+      }
+    },
+
+    {
+      "id": "read_the_room",
+      "name": "Read the Room",
+      "branch": "information",
+      "description": "You have become attuned to the subtle moods of the court. Suspicion feels more legible.",
+      "flavorText": "Every room tells a story. Most choose not to listen.",
+      "shortEffect": "Enhanced suspicion label granularity",
+      "baseCost": 25,
+      "requires": ["keen_observation"],
+      "locks": ["psychological_study"],
+      "replaces": null,
+      "unlocks": ["cold_reading"],
+      "effects": {
+        "enhancedSuspicionLabels": true
+      }
+    },
+
+    {
+      "id": "cold_reading",
+      "name": "Cold Reading",
+      "branch": "information",
+      "description": "You can extract useful information from even a passing glance. Every interaction teaches you something.",
+      "flavorText": "You stopped needing them to speak. Their posture said enough.",
+      "shortEffect": "+1 ruler understanding per day, Counsel +10% leverage",
+      "baseCost": 25,
+      "requires": ["read_the_room"],
+      "locks": [],
+      "replaces": null,
+      "unlocks": [],
+      "effects": {
+        "passiveRulerUnderstandingPerDay": 1,
+        "categoryLeverageBonus": {
+          "counsel": 0.10
+        }
+      }
+    },
+
+    {
+      "id": "information_broker",
+      "name": "Information Broker",
+      "branch": "information",
+      "description": "Your understanding of the ruler becomes a commodity. Unlocks: Broker Information.",
+      "flavorText": "Knowledge of the powerful is the most valuable trade good in any kingdom.",
+      "shortEffect": "Unlocks: Broker Information",
+      "baseCost": 25,
+      "requires": ["psychological_study"],
+      "locks": [],
+      "replaces": null,
+      "unlocks": [],
+      "effects": {
+        "unlocksAction": "broker_information"
+      }
+    }
+
+  ]
+}
